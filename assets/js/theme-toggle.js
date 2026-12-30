@@ -6,15 +6,13 @@ export function initThemeToggle() {
   const sync = () => {
     const dark = root.classList.contains('dark');
     button.setAttribute('aria-label', `Switch to ${dark ? 'light' : 'dark'} theme`);
-    meta.content = dark ? '#0a111b' : '#f4f7fb';
+    meta.content = dark ? '#0c1522' : '#ffffff';
   };
 
   button.addEventListener('click', () => {
-    root.classList.add('theme-fade');
     const dark = root.classList.toggle('dark');
     try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch { /* storage unavailable */ }
     sync();
-    setTimeout(() => root.classList.remove('theme-fade'), 320);
   });
 
   sync();

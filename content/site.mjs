@@ -16,9 +16,9 @@ export const profile = {
   role: 'Software Engineer',
   location: 'Dhaka, Bangladesh',
   status: 'Available for projects',
-  headline: 'I build software that has to get the numbers right.',
-  intro:
-    'Regulatory reporting, approval workflows and financial data processing for banks, built with PHP, Laravel, CodeIgniter and SQL Server.',
+  headline: 'Software engineer for banking and enterprise applications',
+  intro: 'I build regulatory reporting, approval workflows and financial data processing with PHP, Laravel, CodeIgniter and SQL Server.',
+  photo: { src: 'assets/images/md-rabbi.webp', width: 800, height: 1029 },
 };
 
 export const contact = {
@@ -38,157 +38,76 @@ export const links = {
 
 /** `value: 'systems'` and `'repos'` are counted from the content at build time. */
 export const facts = [
-  { value: '3+ years', label: 'building banking and enterprise software' },
-  { value: 'systems', label: 'professional systems supported or built' },
+  { value: '3+ years', label: 'building enterprise software' },
+  { value: 'systems', label: 'systems supported or built' },
   { value: 'repos', label: 'public projects with source code' },
-  { value: '1 paper', label: 'published with IEEE, on blockchain loan approval' },
-];
-
-/** The hero console: one report followed from database to regulator. */
-export const pipeline = [
-  {
-    id: 'query',
-    label: 'Query',
-    file: 'unreported.sql',
-    lang: 'sql',
-    note: 'Pull every transaction in the period that has not been reported yet.',
-    code: `SELECT t.txn_id, t.amount, t.currency,
-       c.country_code
-FROM   dbo.fx_transactions AS t
-JOIN   dbo.customers AS c
-  ON   c.id = t.customer_id
-WHERE  t.value_date BETWEEN @from AND @to
-  AND  t.reported_at IS NULL
-ORDER BY t.value_date;`,
-  },
-  {
-    id: 'validate',
-    label: 'Validate',
-    file: 'ReportBuilder.php',
-    lang: 'php',
-    note: 'Check each row against the rules. Problems are flagged, never dropped.',
-    code: `foreach ($rows as $row) {
-    $errors = $this->rules->check($row);
-
-    if ($errors !== []) {
-        $report->flag($row->txn_id, $errors);
-        continue;
-    }
-
-    $report->accept($row);
-}`,
-  },
-  {
-    id: 'approve',
-    label: 'Approve',
-    file: 'ApprovalService.php',
-    lang: 'php',
-    note: 'A second person signs off, and the audit trail records who and when.',
-    code: `if ($checker->id === $report->maker_id) {
-    throw new SamePersonException();
-}
-
-$report->approveBy($checker);
-
-$this->audit->record(
-    'report.approved', $report, $checker
-);`,
-  },
-  {
-    id: 'export',
-    label: 'Export',
-    file: 'return.xml',
-    lang: 'xml',
-    note: 'Write the file in the exact format the regulator accepts.',
-    code: `<return type="FX" period="2026-11">
-  <transaction id="TX-10482">
-    <amount currency="USD">12500.00</amount>
-    <country>SG</country>
-    <status>accepted</status>
-  </transaction>
-  <summary accepted="1" flagged="0" />
-</return>`,
-  },
+  { value: '1 paper', label: 'published with IEEE' },
 ];
 
 export const about = {
-  lead:
-    'In banking software, a report that is almost right is wrong. That shapes how I work: understand the rule first, validate every row, and leave a trail someone else can follow.',
+  lead: 'In banking software, a report that is almost right is wrong.',
   story: [
-    'I am a software engineer in Dhaka. Since June 2023 I have worked on systems banks use to report foreign exchange, credit, investment and anti-money-laundering data to Bangladesh Bank. I started as an Assistant Programmer and moved up to Associate Programmer in January 2026.',
-    'Most of my day is PHP and SQL Server: new modules, slow queries, production issues and the UAT rounds in between. I am comfortable in modern frameworks and in older code that still has to run tomorrow morning.',
-    'Outside work I build full applications to go deeper, including a Laravel and React planner and a CodeIgniter API with a full end-to-end test suite. I want to keep building reliable business systems, reporting platforms and modern web applications.',
+    'Since June 2023 I have worked on systems banks use to report foreign exchange, credit, investment and anti-money-laundering data to Bangladesh Bank. Most of my day is PHP and SQL Server: new modules, slow queries, production issues and UAT.',
+    'I want to keep building reliable business systems, reporting platforms and modern web applications.',
   ],
   principles: [
-    { title: 'Learn the rule before the code', text: 'I start with the business requirement, the data and the edge cases, and only then design the schema and workflow.' },
-    { title: 'Make every change traceable', text: 'Maker and checker roles, permissions and audit logs belong in the design from the start.' },
-    { title: 'Leave it easier to maintain', text: 'Clear structure, tested modules and documentation, whether the code is new or ten years old.' },
+    { icon: 'search', title: 'Learn the rule before the code', text: 'Start with the requirement, the data and the edge cases.' },
+    { icon: 'shield', title: 'Make every change traceable', text: 'Design in maker and checker roles, permissions and audit logs.' },
+    { icon: 'layers', title: 'Leave it easier to maintain', text: 'Clear structure, tested modules and documentation.' },
   ],
 };
 
 /** `core` marks the main stack. `personal` marks skills used in personal projects. */
 export const skills = [
-  { title: 'Languages', core: ['PHP', 'T-SQL', 'JavaScript'], items: ['HTML5', 'CSS3'], personal: ['TypeScript', 'Kotlin'] },
-  { title: 'Backend', core: ['CodeIgniter 3', 'Laravel', 'REST APIs'], items: ['MVC', 'Authentication', 'Role-based access', 'Batch processing'], personal: ['JWT'] },
-  { title: 'Databases', core: ['Microsoft SQL Server'], items: ['Query optimization', 'Stored procedures', 'Indexing', 'Database design', 'MySQL'], personal: ['Firestore'] },
-  { title: 'Frontend', core: ['jQuery'], items: ['AJAX', 'Bootstrap', 'Tailwind CSS', 'Responsive design'], personal: ['React', 'Vite', 'Jetpack Compose'] },
-  { title: 'Reporting and data', core: ['PhpSpreadsheet'], items: ['Excel import and export', 'CSV', 'XML', 'PDF reports', 'Data validation'], personal: ['Recharts'] },
-  { title: 'Delivery and tools', core: ['Git'], items: ['SVN', 'Unit testing', 'Functional testing', 'UAT support', 'Production deployment', 'Technical documentation'], personal: ['Composer', 'Vercel'] },
+  { icon: 'code', title: 'Languages', core: ['PHP', 'T-SQL', 'JavaScript'], items: ['HTML5', 'CSS3'], personal: ['TypeScript', 'Kotlin'] },
+  { icon: 'server', title: 'Backend', core: ['CodeIgniter 3', 'Laravel', 'REST APIs'], items: ['MVC', 'Authentication', 'Role-based access', 'Batch processing'], personal: ['JWT'] },
+  { icon: 'database', title: 'Databases', core: ['Microsoft SQL Server'], items: ['Query optimization', 'Stored procedures', 'Indexing', 'Database design', 'MySQL'], personal: ['Firestore'] },
+  { icon: 'window', title: 'Frontend', core: ['jQuery'], items: ['AJAX', 'Bootstrap', 'Tailwind CSS', 'Responsive design'], personal: ['React', 'Vite', 'Jetpack Compose'] },
+  { icon: 'table', title: 'Reporting and data', core: ['PhpSpreadsheet'], items: ['Excel import and export', 'CSV', 'XML', 'PDF reports', 'Data validation'], personal: ['Recharts'] },
+  { icon: 'branch', title: 'Delivery and tools', core: ['Git'], items: ['SVN', 'Unit testing', 'Functional testing', 'UAT support', 'Production deployment', 'Technical documentation'], personal: ['Composer', 'Vercel'] },
 ];
 
-/** Large cards. `system` opens a professional system; `repo` links to source code. */
+/** Professional work, shown first. `system` opens an entry in systems.mjs. */
 export const featured = [
   {
-    preview: 'fx',
+    cover: 'fx',
     system: 'fx-return',
     title: 'FX Return Reporting',
-    text: 'Automates the foreign exchange returns banks submit to Bangladesh Bank. Every schedule, statement, text file and XML file comes from one place.',
-    role: 'Product support and new modules',
+    text: 'Produces the foreign exchange returns banks submit to Bangladesh Bank, from schedules and statements to text and XML files.',
     tags: ['PHP', 'CodeIgniter', 'SQL Server', 'XML'],
   },
   {
-    preview: 'goaml',
+    cover: 'goaml',
     system: 'goaml-middleware',
     title: 'goAML Middleware',
-    text: 'Connects a core banking system to the goAML portal. It maps transactions to the regulator’s codes and generates currency transaction reports.',
-    role: 'Product support and new modules',
+    text: 'Connects a core banking system to the goAML portal and generates currency transaction reports from its data.',
     tags: ['PHP', 'SQL Server', 'XML', 'AML compliance'],
   },
 ];
 
+/** Public projects. `name` is the GitHub repository. */
 export const repos = [
   {
-    preview: 'api',
-    name: 'ci3-jwt-rest-api',
-    title: 'Employee Manager API',
-    text: 'A CodeIgniter 3 web app and JSON API with careful authentication: short-lived tokens, refresh rotation and rules checked on every record.',
-    features: ['Reusing an old refresh token revokes the whole token family', 'Admin, manager and viewer roles with record ownership', '109 end-to-end checks over HTTP and the database'],
-    tags: ['PHP', 'CodeIgniter 3', 'JWT', 'MySQL'],
-    language: 'PHP',
-  },
-  {
-    preview: 'planner',
     name: 'life_balance',
     title: 'LifeBalance',
-    text: 'A daily planner built around prayer times, which are calculated from your coordinates. The schedule moves and splits around them.',
-    features: ['Laravel API with a React and TypeScript frontend', 'Scoring, streaks and reports with CSV and PDF export', '21 backend tests with 189 assertions'],
+    text: 'A daily planner that arranges work, study and fitness around calculated prayer times. Backed by 21 tests.',
+    image: { src: 'assets/images/lifebalance.webp', width: 1120, height: 700, alt: 'LifeBalance weekly calendar, with activities arranged around prayer times.' },
     tags: ['Laravel', 'React', 'TypeScript', 'MySQL'],
-    language: 'TypeScript',
   },
   {
-    preview: 'phone',
+    name: 'ci3-jwt-rest-api',
+    title: 'Employee Manager API',
+    text: 'A web app and JSON API with rotating tokens, three user roles and 109 end-to-end checks.',
+    image: { src: 'assets/images/employee-manager.webp', width: 1120, height: 700, alt: 'Employee Manager list page with search, status filter and employee records.' },
+    tags: ['PHP', 'CodeIgniter 3', 'JWT', 'MySQL'],
+  },
+  {
     name: 'hospital_findings_app',
     title: 'MedCare BD',
-    text: 'An Android app for finding hospitals, doctors and diagnostic centers in Dhaka, with test comparison and emergency contacts.',
-    features: ['Jetpack Compose interface with a Room database', 'Firebase sign-in and Firestore security rules', 'Google Maps and location support'],
-    tags: ['Kotlin', 'Jetpack Compose', 'Room', 'Firebase'],
-    language: 'Kotlin',
+    text: 'An Android app for finding hospitals, doctors and diagnostic centers in Dhaka.',
+    image: { src: 'assets/images/medcare.webp', width: 1120, height: 625, alt: 'Artwork from the MedCare BD app: a hospital in front of a city skyline.' },
+    tags: ['Kotlin', 'Jetpack Compose', 'Firebase'],
   },
-];
-
-/** Shown in the GitHub list next to `repos`. */
-export const otherRepos = [
-  { name: 'md_rabbi_portfolio', text: 'This website. Static HTML, CSS and JavaScript with no runtime dependencies.', language: 'JavaScript' },
 ];
 
 export const experience = {
@@ -200,11 +119,10 @@ export const experience = {
       period: 'Jan 2026 to present',
       start: '2026-01',
       points: [
-        'Develop, test and maintain banking applications with senior developers and technical leads',
+        'Develop, test and maintain banking applications',
         'Implement features, enhancements and fixes based on business and regulatory requirements',
         'Write and optimize SQL Server queries for financial data processing and reporting',
         'Investigate and resolve production and UAT issues',
-        'Take part in code reviews and maintain technical documentation',
       ],
     },
     {
@@ -215,7 +133,6 @@ export const experience = {
         'Supported features, fixes and enhancements using PHP, CodeIgniter and SQL Server',
         'Built report data processing and Excel export features with PhpSpreadsheet',
         'Carried out debugging, unit testing, defect reporting and routine maintenance',
-        'Prepared test data and supported functional testing',
       ],
     },
   ],
@@ -230,11 +147,4 @@ export const credentials = [
     link: { label: 'Read on IEEE Xplore', url: 'https://ieeexplore.ieee.org/document/9641104' },
   },
   { kind: 'Certification', title: 'Communication Masterclass by Tahsan Khan', text: '10 Minute School, January 2023. Credential ID 63c9596786c7c.' },
-];
-
-export const workflow = [
-  { title: 'Version control', text: 'Git for personal work, Git and SVN at work' },
-  { title: 'Local setup', text: 'WAMP, Composer, Node.js and npm' },
-  { title: 'Testing', text: 'End-to-end and feature tests against a real database' },
-  { title: 'Interests', text: 'API security, SQL performance and reporting pipelines' },
 ];

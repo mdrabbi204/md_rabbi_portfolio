@@ -1,12 +1,12 @@
 /** Page sections. Each function takes content and returns HTML. */
-import { each, esc, external, highlight, icon, sprite } from './html.mjs';
-import { preview } from './previews.mjs';
+import { coverFor } from './covers.mjs';
+import { each, esc, external, icon, sprite } from './html.mjs';
 
 const NAV = [
-  ['about', 'About'],
-  ['skills', 'Skills'],
   ['projects', 'Projects'],
   ['experience', 'Experience'],
+  ['skills', 'Skills'],
+  ['about', 'About'],
   ['contact', 'Contact'],
 ];
 
@@ -22,6 +22,7 @@ function head({ site, profile, contact, links }) {
     name: profile.name,
     jobTitle: profile.role,
     url: `${site.url}/`,
+    image: `${site.url}/${profile.photo.src}`,
     email: `mailto:${contact.email}`,
     address: { '@type': 'PostalAddress', addressLocality: 'Dhaka', addressCountry: 'BD' },
     alumniOf: 'Bangladesh University of Business and Technology',
@@ -34,7 +35,7 @@ function head({ site, profile, contact, links }) {
   <title>${esc(site.title)}</title>
   <meta name="description" content="${esc(site.description)}">
   <link rel="canonical" href="${site.url}/">
-  <meta name="theme-color" content="#0a111b">
+  <meta name="theme-color" content="#ffffff">
   <meta property="og:type" content="website">
   <meta property="og:url" content="${site.url}/">
   <meta property="og:title" content="${esc(site.title)}">
@@ -42,14 +43,14 @@ function head({ site, profile, contact, links }) {
   <meta property="og:image" content="${image}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="${esc(`${profile.name}, ${profile.role}. ${profile.headline}`)}">
+  <meta property="og:image:alt" content="${esc(`${profile.name}. ${profile.headline}`)}">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
   <script src="assets/js/theme.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@400..500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400..700&display=swap">
   <link rel="stylesheet" href="assets/css/main.css">
   <script type="module" src="assets/js/main.js"></script>
   <script type="application/ld+json">${JSON.stringify(person).replace(/</g, '\\u003c')}</script>
@@ -65,20 +66,21 @@ function header({ site, profile }) {
       <a class="btn btn--small" href="${site.resume}" download="Md_Rabbi_Resume.pdf">${icon('download')}Resume</a>
     </nav>
     <div class="site-header__tools">
-      <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch to light theme">${icon('sun')}${icon('moon')}</button>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch to dark theme">${icon('sun')}${icon('moon')}</button>
       <button class="icon-btn menu-btn" id="menuToggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open menu">${icon('menu')}${icon('close')}</button>
     </div>
   </div>
 </header>`;
 }
 
-function hero({ profile, links, pipeline, facts, systems, repos }) {
+function hero({ profile, links, facts, systems, repos }) {
   const counts = { systems: String(systems.length), repos: String(repos.length) };
+  const { photo } = profile;
   return `<section class="hero" id="top">
   <div class="wrap hero__grid">
     <div class="hero__text">
-      <p class="hero__name"><strong>${esc(profile.name)}</strong> <span>${esc(profile.role)}</span></p>
-      <h1>${esc(profile.headline)}</h1>
+      <h1>${esc(profile.name)}</h1>
+      <p class="hero__role">${esc(profile.headline)}</p>
       <p class="hero__intro">${esc(profile.intro)}</p>
       <div class="actions">
         <a class="btn btn--primary" href="#projects">View my projects</a>
@@ -87,22 +89,10 @@ function hero({ profile, links, pipeline, facts, systems, repos }) {
       <ul class="hero__links">
         <li><a ${external(links.github.url)}>${icon('github')}GitHub</a></li>
         <li><a ${external(links.linkedin.url)}>${icon('linkedin')}LinkedIn</a></li>
-        <li class="status">${esc(profile.status)}</li>
+        <li>${icon('pin')}${esc(profile.location)}</li>
       </ul>
     </div>
-    <div class="console" id="console">
-      <div class="console__tabs" role="tablist" aria-label="Follow one report from database to regulator">
-        ${each(pipeline, (s, i) => `<button role="tab" type="button" id="tab-${s.id}" aria-controls="panel-${s.id}" aria-selected="${i === 0}"${i ? ' tabindex="-1"' : ''}>${esc(s.label)}</button>`)}
-      </div>
-      <div class="console__panels">
-        ${each(pipeline, (s, i) => `<div class="console__panel${i ? '' : ' is-active'}" role="tabpanel" id="panel-${s.id}" aria-labelledby="tab-${s.id}" tabindex="0">
-          <p class="console__file">${esc(s.file)}</p>
-          <pre><code>${each(highlight(s.code, s.lang).split('\n'), (l) => `<span class="line">${l || ' '}</span>`)}</code></pre>
-          <p class="console__note">${esc(s.note)}</p>
-        </div>`)}
-      </div>
-      <p class="console__label">Simplified example with sample data</p>
-    </div>
+    <div class="portrait"><img src="${photo.src}" width="${photo.width}" height="${photo.height}" alt="Portrait of ${esc(profile.name)}" fetchpriority="high"></div>
   </div>
   <div class="wrap">
     <dl class="facts">${each(facts, (f) => `<div><dt>${esc(f.label)}</dt><dd>${esc(counts[f.value] ?? f.value)}</dd></div>`)}</dl>
@@ -110,67 +100,69 @@ function hero({ profile, links, pipeline, facts, systems, repos }) {
 </section>`;
 }
 
-function about({ about }) {
-  return `<section class="section" id="about">
+function about({ about, profile }) {
+  return `<section class="section band" id="about">
   <div class="wrap about">
-    <div class="about__side">
-      <h2>About</h2>
-      <ul class="principles" data-reveal>${each(about.principles, (p) => `<li><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p></li>`)}</ul>
+    <div class="about__story" data-reveal>
+      <h2>About me</h2>
+      <p class="about__lead">${esc(about.lead)}</p>
+      ${each(about.story, (p) => `<p>${esc(p)}</p>`)}
+      <p class="status">${esc(profile.status)}</p>
     </div>
-    <p class="about__lead" data-reveal>${esc(about.lead)}</p>
-    <div class="about__story prose" data-reveal>${each(about.story, (p) => `<p>${esc(p)}</p>`)}</div>
+    <ul class="principles" data-reveal>${each(about.principles, (p) => `<li>${icon(p.icon)}<div><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p></div></li>`)}</ul>
   </div>
 </section>`;
 }
 
 function skills({ skills }) {
-  const list = (items, kind) => each(items, (s) => `<li class="${kind}">${esc(s)}</li>`);
-  return `<section class="section section--raised" id="skills">
+  return `<section class="section section--tint" id="skills">
   <div class="wrap">
     <div class="section-head">
       <h2>Skills</h2>
-      <ul class="legend" aria-label="Key"><li class="core">Core stack</li><li class="item">Also use</li><li class="personal">Personal projects</li></ul>
+      <p>Highlighted skills are my main stack.</p>
     </div>
-    <dl class="skills" data-reveal>${each(skills, (g) => `<div><dt>${esc(g.title)}</dt><dd><ul>${list(g.core, 'core')}${list(g.items, 'item')}${list(g.personal, 'personal')}</ul></dd></div>`)}</dl>
+    <ul class="skills">${each(skills, (g) => `<li data-reveal>
+      <h3>${icon(g.icon)}${esc(g.title)}</h3>
+      <ul class="tags">${each(g.core, (s) => `<li class="is-core">${esc(s)}</li>`)}${each(g.items, (s) => `<li>${esc(s)}</li>`)}</ul>
+      <p>Personal projects: ${esc(g.personal.join(', '))}</p>
+    </li>`)}</ul>
   </div>
 </section>`;
 }
 
 function projects({ featured, repos, systems, categories, links }) {
   const labels = Object.fromEntries(categories.map((c) => [c.id, c.label]));
-  return `<section class="section" id="projects">
+  return `<section class="section section--tint" id="projects">
   <div class="wrap">
     <div class="section-head">
       <h2>Projects</h2>
-      <p>Banking systems I work on professionally, and applications I build and share publicly.</p>
+      <p>Banking systems I work on, and applications I build and publish myself.</p>
     </div>
 
-    <ul class="showcase showcase--two">${each(featured, (p) => `<li class="card" data-reveal>
-      ${preview(p.preview)}
+    <ul class="cards cards--two">${each(featured, (p) => `<li class="card" data-reveal>
+      ${coverFor(p.cover)}
       <div class="card__body">
         <h3>${esc(p.title)}</h3>
         <p>${esc(p.text)}</p>
-        <p class="card__role">${esc(p.role)}</p>
         ${tags(p.tags)}
-        <a class="text-link" href="#system-${p.system}">Read the case study${icon('arrow-down')}</a>
+        <div class="card__foot"><a class="text-link" href="#system-${p.system}">Read the case study${icon('arrow-down')}</a><span>Illustration, sample data</span></div>
       </div>
     </li>`)}</ul>
 
-    <h3 class="subhead" id="public-projects">Public projects</h3>
-    <ul class="showcase showcase--three">${each(repos, (r) => `<li class="card" data-reveal>
-      ${preview(r.preview)}
+    <ul class="cards cards--three" id="repos" data-user="${esc(links.github.handle)}">${each(repos, (r) => `<li class="card" data-repo="${esc(r.name)}" data-reveal>
+      <div class="shot"><img src="${r.image.src}" width="${r.image.width}" height="${r.image.height}" alt="${esc(r.image.alt)}" loading="lazy"></div>
       <div class="card__body">
-        <h4>${esc(r.title)}</h4>
+        <h3>${esc(r.title)}</h3>
         <p>${esc(r.text)}</p>
-        <ul class="ticks">${each(r.features, (f) => `<li>${icon('check')}${esc(f)}</li>`)}</ul>
         ${tags(r.tags)}
-        <a class="text-link" ${external(`${links.github.url}/${r.name}`)}>View the source${icon('arrow-out')}<span class="sr-only"> of ${esc(r.title)} on GitHub</span></a>
+        <div class="card__foot"><a class="text-link" ${external(`${links.github.url}/${r.name}`)}>${icon('github')}View code<span class="sr-only"> for ${esc(r.title)} on GitHub</span></a><span data-updated></span></div>
       </div>
     </li>`)}</ul>
+    <p class="more"><a class="text-link" ${external(links.github.url)}>See everything on GitHub${icon('arrow-out')}</a> <span id="repoStatus" role="status"></span></p>
 
     <div class="section-head section-head--sub" id="systems">
-      <h3 class="subhead">All professional systems</h3>
-      <p>The code belongs to my employer, so these describe the problem, the solution and my part in it. Client names are left out.</p>
+      <h3>Professional systems</h3>
+      <p>The code belongs to my employer and client names are left out. Open a system for the problem, the solution and my part in it.</p>
     </div>
     <div class="filters" id="filters" role="group" aria-label="Filter systems by category" hidden>
       <button type="button" aria-pressed="true" data-filter="all">All</button>
@@ -191,49 +183,30 @@ function projects({ featured, repos, systems, categories, links }) {
         </div>
       </details>
     </li>`)}</ul>
+    <button class="btn" id="showAll" type="button" aria-controls="ledger" hidden>Show all ${systems.length} systems</button>
   </div>
 </section>`;
 }
 
 function experience({ experience: job, credentials, site }) {
-  return `<section class="section section--raised" id="experience">
+  return `<section class="section" id="experience">
   <div class="wrap">
     <div class="section-head">
-      <h2>Experience</h2>
-      <a class="text-link" href="${site.resume}" target="_blank" rel="noopener">View my resume${icon('arrow-out')}<span class="sr-only"> (PDF, opens in a new tab)</span></a>
+      <h2>Experience and education</h2>
+      <a class="btn" href="${site.resume}" target="_blank" rel="noopener">View resume${icon('arrow-out')}<span class="sr-only"> (PDF, opens in a new tab)</span></a>
     </div>
-    <div class="job">
-      <div class="job__company"><h3>${esc(job.company)}</h3><p>${esc(job.meta)}</p></div>
-      <ol class="timeline">${each(job.roles, (r) => `<li data-reveal>
-        <div class="timeline__head"><h4>${esc(r.title)}</h4><p><time datetime="${r.start}">${esc(r.period)}</time></p></div>
-        <ul class="bullets">${each(r.points, (p) => `<li>${esc(p)}</li>`)}</ul>
-      </li>`)}</ol>
-    </div>
-    <ul class="credentials" data-reveal>${each(credentials, (c) => `<li>
-      <p class="credentials__kind">${esc(c.kind)}</p><h3>${esc(c.title)}</h3><p>${esc(c.text)}</p>
-      ${c.link ? `<a class="text-link" ${external(c.link.url)}>${esc(c.link.label)}${icon('arrow-out')}</a>` : ''}
-    </li>`)}</ul>
-  </div>
-</section>`;
-}
-
-function github({ links, repos, otherRepos, workflow }) {
-  const rows = [...repos, ...otherRepos];
-  return `<section class="section" id="github">
-  <div class="wrap github">
-    <div class="github__intro">
-      <h2>On GitHub</h2>
-      <p>The source code behind my public projects, and how I like to work.</p>
-      <a class="btn" ${external(links.github.url)}>${icon('github')}${esc(links.github.handle)}</a>
-      <dl class="workflow">${each(workflow, (w) => `<div><dt>${esc(w.title)}</dt><dd>${esc(w.text)}</dd></div>`)}</dl>
-    </div>
-    <div class="repos" data-user="${esc(links.github.handle)}" id="repos">
-      <ul>${each(rows, (r) => `<li data-repo="${esc(r.name)}">
-        <a ${external(`${links.github.url}/${r.name}`)}><span class="repos__name">${esc(r.name)}</span>${icon('arrow-out')}</a>
-        <p>${esc(r.text)}</p>
-        <p class="repos__meta"><span class="lang" data-lang="${esc(r.language)}">${esc(r.language)}</span><span data-updated></span></p>
+    <div class="career">
+      <div class="job" data-reveal>
+        <div class="job__company"><h3>${esc(job.company)}</h3><p>${esc(job.meta)}</p></div>
+        <ol class="timeline">${each(job.roles, (r) => `<li>
+          <div class="timeline__head"><h4>${esc(r.title)}</h4><time datetime="${r.start}">${esc(r.period)}</time></div>
+          <ul class="bullets">${each(r.points, (p) => `<li>${esc(p)}</li>`)}</ul>
+        </li>`)}</ol>
+      </div>
+      <ul class="credentials" data-reveal>${each(credentials, (c) => `<li>
+        <p class="credentials__kind">${esc(c.kind)}</p><h3>${esc(c.title)}</h3><p>${esc(c.text)}</p>
+        ${c.link ? `<a class="text-link" ${external(c.link.url)}>${esc(c.link.label)}${icon('arrow-out')}</a>` : ''}
       </li>`)}</ul>
-      <p class="repos__status" role="status"></p>
     </div>
   </div>
 </section>`;
@@ -244,10 +217,10 @@ function contactSection({ contact, links }) {
         <label for="${id}">${label}</label>${control}<p class="field__error" id="${id}-error" hidden></p>${hint}</div>`;
   const attrs = (id) => `id="${id}" name="${id}" required aria-describedby="${id}-error"`;
   const direct = Boolean(contact.endpoint);
-  return `<section class="section section--raised" id="contact">
+  return `<section class="section" id="contact">
   <div class="wrap contact">
     <div class="contact__intro">
-      <h2>Let’s talk</h2>
+      <h2>Contact me</h2>
       <p>Have a reporting system to build, a slow query to fix or older PHP to look after? Tell me what you are working on.</p>
       <div class="email">
         <a href="mailto:${esc(contact.email)}">${esc(contact.email)}</a>
@@ -296,20 +269,18 @@ function footer({ profile, links, contact }) {
 export function page(content) {
   return `<!doctype html>
 <!-- Generated by tools/build.mjs. Edit the files in content/ and tools/, then rebuild. -->
-<html lang="en" class="dark">
+<html lang="en">
 ${head(content)}
 <body>
 <a class="skip" href="#main">Skip to content</a>
 ${sprite}
-<div class="progress" aria-hidden="true"></div>
 ${header(content)}
 <main id="main">
 ${hero(content)}
-${about(content)}
-${skills(content)}
 ${projects(content)}
 ${experience(content)}
-${github(content)}
+${skills(content)}
+${about(content)}
 ${contactSection(content)}
 </main>
 ${footer(content)}
