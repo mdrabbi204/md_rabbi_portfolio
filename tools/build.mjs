@@ -8,7 +8,7 @@ const root = new URL('../', import.meta.url);
 const content = { ...site, ...systems };
 
 const known = new Set(systems.systems.map((s) => s.id));
-for (const item of site.featured) {
+for (const item of site.projects.filter((project) => project.system)) {
   if (!known.has(item.system)) throw new Error(`Featured project "${item.title}" points to unknown system "${item.system}".`);
 }
 

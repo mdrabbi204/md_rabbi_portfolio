@@ -1,13 +1,21 @@
 import { initNavigation } from './navigation.js';
 import { initThemeToggle } from './theme-toggle.js';
+import { initStream } from './stream.js';
+import { initTabs } from './tabs.js';
+import { initStack } from './stack.js';
 import { initProjects } from './projects.js';
 import { initReveal } from './reveal.js';
 import { initGitHub } from './github.js';
 import { initContact } from './contact.js';
+import { initPalette } from './palette.js';
 
 initReveal();
 initNavigation();
 initThemeToggle();
+initStream();
+initTabs();
+initStack();
 initProjects();
 initGitHub();
 initContact();
+initPalette();

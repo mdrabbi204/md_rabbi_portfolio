@@ -12,10 +12,12 @@ A static page with no runtime dependencies. Content lives in plain JavaScript fi
 
 | To change | Edit |
 | --- | --- |
-| Headline, intro, links, email, About, skills, featured projects, public repositories, jobs, education | `content/site.mjs` |
+| Headline, intro, photo, links, email, About, skills, showcase projects, repositories, jobs, education | `content/site.mjs` |
 | The list of professional systems and its filters | `content/systems.mjs` |
 | Page structure and section headings | `tools/page.mjs` |
-| Project preview diagrams | `tools/previews.mjs` |
+| Illustrations for banking projects | `tools/covers.mjs` |
+| Project screenshots and photo | `assets/images/`, referenced from `content/site.mjs` |
+| Hero animation | `assets/js/stream.js` |
 | Colors, type, spacing | tokens at the top of `assets/css/main.css` |
 | Resume | replace `assets/documents/resume.pdf` |
 
@@ -37,7 +39,7 @@ tools/              build.mjs, page templates, local server
 api/contact.mjs     Vercel Function that emails contact messages
 assets/css/main.css Design tokens and all styles, dark and light
 assets/js/          One small module per feature, started by main.js
-assets/images/      Favicon, touch icon, social preview image
+assets/images/      Photo, screenshots, icons, social preview image
 index.html          Generated
 ```
 
@@ -59,6 +61,13 @@ To send messages directly from the page:
 3. In `content/site.mjs`, set `contact.endpoint` to `'/api/contact'`, then build, commit and deploy.
 
 The function checks every field, limits lengths, rejects requests from other sites and ignores bots that fill in a hidden field. It has no rate limit of its own. If spam becomes a problem, add a rate-limit rule for `/api/contact` in the Vercel Firewall.
+
+## Features worth knowing
+
+- **Hero animation:** a small canvas script. It stops when it is off screen and shows a still frame for visitors who prefer reduced motion.
+- **Tech stack:** selecting a technology lights up where it is used. The links come from `used` in `content/site.mjs`.
+- **Search:** Ctrl+K (or the search button) finds sections, projects, systems and actions. It is built from the page, so new content appears automatically.
+- **Screenshots:** LifeBalance and Employee Manager screenshots show the demo data that ships with those projects.
 
 ## GitHub section
 
