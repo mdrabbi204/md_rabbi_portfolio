@@ -15,7 +15,7 @@ Object.assign(window.Portfolio.data, {
   profile: {
     name: 'Md. Rabbi',
     initials: 'MR',
-    role: 'Full-Stack PHP Developer',
+    role: 'Software Engineer',
     focus: 'Enterprise & Banking',
     status: 'Available for Projects',
     // Optional photo, e.g. 'assets/images/profile/rabbi.webp'. Initials are shown when empty.
@@ -49,7 +49,7 @@ Object.assign(window.Portfolio.data, {
   ],
 
   stats: [
-    { value: 5,  suffix: '+', label: 'Years Development Experience' },
+    { value: 3,  suffix: '+', label: 'Years Development Experience' },
     { value: 20, suffix: '+', label: 'Enterprise Modules Delivered' },
     { value: 10, suffix: '+', label: 'Business Systems Built' },
     { value: 50, suffix: '+', label: 'Reports & Data Processes' },
@@ -73,7 +73,7 @@ Object.assign(window.Portfolio.data, {
     },
     {
       title: 'Database', icon: 'fa-solid fa-database', tint: 'blue',
-      items: ['MS SQL Server', 'MySQL', 'SQL', 'Query Optimization', 'Database Design', 'Joins', 'Indexing', 'Stored Procedures'],
+      items: ['MS SQL Server', 'T-SQL', 'MySQL', 'SQL', 'Query Optimization', 'Database Design', 'Joins', 'Indexing', 'Stored Procedures'],
       core: ['MS SQL Server'],
     },
     {
@@ -93,7 +93,7 @@ Object.assign(window.Portfolio.data, {
     },
     {
       title: 'Development Practices', icon: 'fa-solid fa-code-branch', tint: 'orange',
-      items: ['Legacy Modernization', 'Code Refactoring', 'Git', 'Security Best Practices', 'Performance Tuning', 'API Design'],
+      items: ['Legacy Modernization', 'Code Refactoring', 'Git', 'SVN', 'Unit Testing', 'Functional Testing', 'UAT Support', 'Production Deployment', 'Technical Documentation', 'Security Best Practices', 'Performance Tuning', 'API Design'],
       core: [],
     },
   ],
@@ -105,14 +105,14 @@ Object.assign(window.Portfolio.data, {
       meta: 'Full-time',
       period: 'Jan 2026 – Present',
       points: [
-        'Develop, test, and maintain software applications in collaboration with senior developers',
-        'Implement features, enhancements, and bug fixes according to functional and technical specifications',
-        'Debug and resolve issues across application modules, and support routine system maintenance',
-        'Work with senior programmers and technical leads to design and deliver solutions to technical challenges',
-        'Unit test assigned modules, report defects, and support the QA team with test data and functional testing',
-        'Follow coding standards, best practices, and security guidelines so that code meets quality and functional requirements',
-        'Document developed code and procedures, and take part in code reviews and team knowledge sharing',
-        'Deliver assigned tasks on time to help the team meet project milestones and deadlines',
+        'Develop, test and maintain banking applications with senior developers and technical leads',
+        'Implement new features, enhancements and bug fixes based on business and regulatory requirements',
+        'Write and optimize Microsoft SQL Server queries for financial data processing and reporting',
+        'Investigate, debug and resolve production and UAT issues',
+        'Perform unit and functional testing and prepare test data for quality assurance',
+        'Follow coding standards, development practices and security guidelines',
+        'Participate in code reviews and technical discussions, and maintain technical documentation',
+        'Deliver assigned tasks according to project milestones and deadlines',
       ],
       tags: ['PHP', 'CodeIgniter', 'SQL Server', 'JavaScript', 'jQuery', 'PhpSpreadsheet'],
     },
@@ -122,14 +122,13 @@ Object.assign(window.Portfolio.data, {
       meta: 'Full-time',
       period: 'Jun 2023 – Dec 2025',
       points: [
-        'Assisted in coding, testing, and maintaining software applications under the guidance of senior developers and team leads',
-        'Implemented features, bug fixes, and minor enhancements based on defined specifications',
-        'Helped identify and debug issues in applications and modules, and supported routine maintenance and minor updates',
-        'Performed unit testing for assigned tasks and reported defects and anomalies',
-        'Prepared test data and supported the QA team during functional testing',
-        'Followed coding standards, best practices, and security guidelines throughout development',
-        'Maintained documentation for code, procedures, and task updates',
-        'Took part in code reviews, training sessions, and team discussions while learning new tools and technologies',
+        'Assisted in developing, testing and maintaining banking and enterprise applications under senior developers',
+        'Supported new features, bug fixes and system enhancements using PHP, CodeIgniter and SQL Server',
+        'Built report data processing and Excel export features using PhpSpreadsheet',
+        'Performed debugging, routine maintenance, unit testing and defect reporting',
+        'Prepared test data and supported functional testing and quality assurance',
+        'Maintained development documentation and provided regular task updates',
+        'Participated in code reviews, team discussions and technical training',
       ],
       tags: ['PHP', 'CodeIgniter', 'SQL Server', 'JavaScript', 'jQuery'],
     },
@@ -137,7 +136,7 @@ Object.assign(window.Portfolio.data, {
 
   education: [
     {
-      title: 'BSc in Computer Engineering',
+      title: 'BSc in Computer Science and Engineering',
       org: 'Bangladesh University of Business & Technology (BUBT)',
       meta: 'Grade: 3.60',
       period: 'Oct 2017 – Dec 2021',

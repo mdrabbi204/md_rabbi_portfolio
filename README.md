@@ -1,15 +1,15 @@
 # Md. Rabbi — Portfolio
 
-Personal portfolio of Md. Rabbi, Full-Stack PHP Developer (Laravel, CodeIgniter, SQL Server), focused on enterprise and banking software.
+Personal portfolio of Md. Rabbi, Software Engineer (Laravel, CodeIgniter, SQL Server), focused on enterprise and banking software.
 
 It is a static, single-page site: no build step and no backend.
 
 ## What the site shows
 
 - **Experience:** Associate Programmer (Jan 2026 – Present) and Assistant Programmer (Jun 2023 – Dec 2025) at MicroMac Techno Valley Ltd.
-- **Education:** BSc in Computer Engineering, Bangladesh University of Business & Technology (BUBT).
+- **Education:** BSc in Computer Science and Engineering, Bangladesh University of Business & Technology (BUBT).
 - **Certifications and publications:** one certification and one IEEE publication, shown as cards under Education.
-- **Projects:** nine products and modules worked on — FX Return, Credit Return, CSMS, goAML Middleware, A1Queue, Write-off Management Tool, PSED, FDI and Akhter's MRCPCH — filterable by Banking, Enterprise, Dashboard, Reporting, Automation and E-Learning.
+- **Projects:** eleven products and modules worked on — FX Return, Credit Return, CSMS, goAML Middleware, A1Queue, Write-off Management Tool, PSED, FDI, E-Banking Reporting, CMSME Reporting and Akhter's MRCPCH — filterable by Banking, Enterprise, Dashboard, Reporting, Automation and E-Learning.
 
 ## Tech stack
 
@@ -40,8 +40,8 @@ portfolio/
     ├── css/
     │   └── app.css             Design tokens and all component styles
     ├── documents/
-    │   ├── resume.pdf          ATS-friendly resume served by the download buttons
-    │   └── resume.html         Editable source of the resume (print to PDF to regenerate)
+    │   ├── resume.pdf          Current CV served by the resume buttons
+    │   └── resume.html         Previous resume source (no longer generates resume.pdf)
     └── js/
         ├── theme.js            Light/dark theme, loaded in <head> to avoid a flash
         ├── tailwind.config.js  Tailwind CDN configuration
@@ -102,11 +102,10 @@ If you add a backend, it should handle server-side validation, CSRF protection, 
 
 ## Before publishing
 
-- Keep `assets/documents/resume.pdf` in step with the site content. To update it, edit `assets/documents/resume.html`, open it in Chrome or Edge, and print to PDF (A4, no headers and footers).
+- Keep `assets/documents/resume.pdf` in step with the site content. To update it, export the CV to PDF and replace the file.
 - Add the credential link for the certification (`certifications[].url` in `assets/js/data/site.js`).
 - Fill in `techStack` for each project and, where they can be shown, add screenshots in `assets/js/data/projects.js`.
 - Check that the "Years Development Experience" figure in `stats` matches the experience timeline.
-- Replace the placeholder domain `https://yourportfolio.dev/` in the canonical and Open Graph tags in `index.html`.
 - Tailwind is loaded from its CDN, which is intended for development. For production, compile Tailwind to a static stylesheet.
 
 ## Accessibility and browser support
