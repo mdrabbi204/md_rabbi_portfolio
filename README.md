@@ -1,119 +1,73 @@
-# Md. Rabbi — Portfolio
+# Md. Rabbi: portfolio
 
-Personal portfolio of Md. Rabbi, Software Engineer (Laravel, CodeIgniter, SQL Server), focused on enterprise and banking software.
+Personal website of Md. Rabbi, Software Engineer. Live at https://mdrabbiportfolio.vercel.app/
 
-It is a static, single-page site: no build step and no backend.
+A static page with no runtime dependencies. Content lives in plain JavaScript files, and a small Node script writes it into `index.html`, so visitors and search engines get complete HTML.
 
-## What the site shows
+## Edit the site
 
-- **Experience:** Associate Programmer (Jan 2026 – Present) and Assistant Programmer (Jun 2023 – Dec 2025) at MicroMac Techno Valley Ltd.
-- **Education:** BSc in Computer Science and Engineering, Bangladesh University of Business & Technology (BUBT).
-- **Certifications and publications:** one certification and one IEEE publication, shown as cards under Education.
-- **Projects:** eleven products and modules worked on — FX Return, Credit Return, CSMS, goAML Middleware, A1Queue, Write-off Management Tool, PSED, FDI, E-Banking Reporting, CMSME Reporting and Akhter's MRCPCH — filterable by Banking, Enterprise, Dashboard, Reporting, Automation and E-Learning.
-
-## Tech stack
-
-- HTML5
-- Tailwind CSS (CDN build, layout utilities only)
-- Custom design system in `assets/css/app.css` (CSS variables, light and dark themes)
-- JavaScript (ES6) with jQuery 3.7
-- Font Awesome 6 icons
-- Google Fonts: Plus Jakarta Sans, Inter, JetBrains Mono
-
-## Running locally
-
-Open `index.html` directly in a browser, or serve the folder with any static server:
-
-```bash
-python -m http.server 5173
-```
-
-Then visit http://localhost:5173.
-
-## Project structure
-
-```text
-portfolio/
-├── index.html                  Page shell: section headings, prose, form, modal
-├── README.md
-└── assets/
-    ├── css/
-    │   └── app.css             Design tokens and all component styles
-    ├── documents/
-    │   ├── resume.pdf          Current CV served by the resume buttons
-    │   └── resume.html         Previous resume source (no longer generates resume.pdf)
-    └── js/
-        ├── theme.js            Light/dark theme, loaded in <head> to avoid a flash
-        ├── tailwind.config.js  Tailwind CDN configuration
-        ├── data/
-        │   ├── site.js         Profile, socials, skills, experience, services, ...
-        │   └── projects.js     Project case studies and filter categories
-        ├── utils.js            Shared helpers (escaping, scroll listener, ...)
-        ├── templates.js        Reusable UI components (data in, HTML out)
-        ├── render.js           Fills [data-render] placeholders from the data
-        ├── animations.js       Scroll reveal, counters, typing effect, progress bar
-        ├── navigation.js       Navbar, mobile menu, active section, back to top
-        ├── projects.js         Project grid and category filtering
-        ├── modal.js            Project detail dialog
-        ├── contact.js          Contact form validation and delivery
-        └── app.js              Entry point: starts the modules in order
-```
-
-## Editing content
-
-Almost all content is data. You should rarely need to touch the HTML.
+1. Change the content (see the table).
+2. Run `node tools/build.mjs` (Node 20 or later, nothing to install).
+3. Commit your change **and** the updated `index.html` and `sitemap.xml`. Vercel serves the files as they are and does not run the build.
 
 | To change | Edit |
 | --- | --- |
-| Name, role, avatar, social links, contact email | `assets/js/data/site.js` → `profile`, `contact`, `socials` |
-| Statistics, strengths, skills | `assets/js/data/site.js` → `stats`, `strengths`, `skills` |
-| Work experience, education, certifications, publications | `assets/js/data/site.js` → `experience`, `education`, `certifications`, `publications` |
-| Banking expertise, problems, services, process | `assets/js/data/site.js` → `expertise`, `problems`, `services`, `process` |
-| Architecture diagram and principles | `assets/js/data/site.js` → `architecture` |
-| Projects and filter categories | `assets/js/data/projects.js` |
-| Hero heading, About text, section headings | `index.html` |
+| Headline, intro, links, email, About, skills, featured projects, public repositories, jobs, education | `content/site.mjs` |
+| The list of professional systems and its filters | `content/systems.mjs` |
+| Page structure and section headings | `tools/page.mjs` |
+| Project preview diagrams | `tools/previews.mjs` |
+| Colors, type, spacing | tokens at the top of `assets/css/main.css` |
+| Resume | replace `assets/documents/resume.pdf` |
 
-Notes:
+Do not edit `index.html` by hand. The next build overwrites it.
 
-- **Core skills:** in each `skills` group, names listed in `core` are highlighted as the core stack.
-- **Project filters:** a project appears under every entry in its `categories` array; the first entry is its primary category.
-- **Project buttons:** GitHub and Live Demo buttons only appear when `githubUrl` / `demoUrl` are real URLs (not `#`). All current projects leave both as `#`, so no buttons show.
-- **Project detail sections:** a section is skipped when its field is empty. `techStack` and `challenges` are currently empty for every project, so those sections do not appear.
-- **Certification and publication cards:** both use the same card. The link only appears when `url` is a real URL; `linkLabel` sets its text (default "View credential"), and `icon` / `tint` override the default award icon.
-- **Project screenshots:** set `image` to a file path to replace the generated cover.
-- **Profile photo:** set `profile.avatar` to an image path to replace the initials.
-- **Icons:** `icon` values are Font Awesome class names, e.g. `fa-solid fa-database`.
-- **Colours:** `tint` accepts `accent`, `blue`, `cyan`, `green`, `violet`, `rose`, `orange` or `amber`.
+## Preview locally
 
-## Theming
+```bash
+node tools/serve.mjs
+```
 
-All colours, fonts, radii, shadows and spacing are CSS variables at the top of `assets/css/app.css`. The `:root` block defines the light theme and `.dark` overrides it. Change a token there and it applies everywhere.
+Then open http://localhost:5173. This also runs the contact function.
 
-The visitor's theme choice is saved in `localStorage` under `theme`. Until they choose, the site follows the system setting.
+## Structure
+
+```text
+content/            What the site says
+tools/              build.mjs, page templates, local server
+api/contact.mjs     Vercel Function that emails contact messages
+assets/css/main.css Design tokens and all styles, dark and light
+assets/js/          One small module per feature, started by main.js
+assets/images/      Favicon, touch icon, social preview image
+index.html          Generated
+```
 
 ## Contact form
 
-The form validates in the browser. Delivery depends on `contact.endpoint` in `assets/js/data/site.js`:
+Until email is configured, the form checks the fields and opens the visitor's email app with the message filled in. The button says so.
 
-- **Empty (default):** opens the visitor's email app with the message pre-filled.
-- **Set to a URL:** POSTs `name`, `email`, `subject` and `message` to that URL via AJAX.
+To send messages directly from the page:
 
-If you add a backend, it should handle server-side validation, CSRF protection, rate limiting and input sanitisation.
+1. Create an account at [Resend](https://resend.com), verify a sending domain and create an API key.
+2. In Vercel, open Project Settings, Environment Variables, and add:
 
-## Before publishing
+   | Name | Value |
+   | --- | --- |
+   | `RESEND_API_KEY` | the API key |
+   | `CONTACT_TO` | the address that receives messages |
+   | `CONTACT_FROM` | a sender on the verified domain, such as `Portfolio <contact@example.com>` |
 
-- Keep `assets/documents/resume.pdf` in step with the site content. To update it, export the CV to PDF and replace the file.
-- Add the credential link for the certification (`certifications[].url` in `assets/js/data/site.js`).
-- Fill in `techStack` for each project and, where they can be shown, add screenshots in `assets/js/data/projects.js`.
-- Check that the "Years Development Experience" figure in `stats` matches the experience timeline.
-- Tailwind is loaded from its CDN, which is intended for development. For production, compile Tailwind to a static stylesheet.
+3. In `content/site.mjs`, set `contact.endpoint` to `'/api/contact'`, then build, commit and deploy.
 
-## Accessibility and browser support
+The function checks every field, limits lengths, rejects requests from other sites and ignores bots that fill in a hidden field. It has no rate limit of its own. If spam becomes a problem, add a rate-limit rule for `/api/contact` in the Vercel Firewall.
 
-- Semantic landmarks, skip link, visible focus states and keyboard-operable menu, filters and modal.
-- Animations are disabled when the visitor prefers reduced motion.
-- Targets current versions of Chrome, Edge, Firefox and Safari.
+## GitHub section
+
+The repositories are part of the page. The browser then asks the public GitHub API for update dates and any newer repositories, and keeps the answer for an hour. If GitHub cannot be reached, the list stays and a short note explains why dates are missing.
+
+## Theme
+
+Dark is the default. The visitor's choice is saved in `localStorage` under `theme`.
 
 ## Confidentiality
 
-Project descriptions are based on publicly available product information and do not name clients. Do not add customer data, account numbers, internal URLs, credentials, proprietary source code or confidential screenshots.
+Project descriptions do not name clients. Do not add client names, customer data, internal URLs, credentials, employer source code or confidential screenshots.

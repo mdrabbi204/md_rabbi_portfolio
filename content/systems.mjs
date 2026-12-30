@@ -1,35 +1,38 @@
 /**
- * data/projects.js — Project case studies and the categories used to filter them.
+ * Professional systems, shown as the expandable index in the Projects section.
+ * Keep client names, customer data and proprietary code out of this file.
  *
- * categories: the first entry is the primary category (shown on the card);
- *             every entry makes the project appear under that filter.
- * image:      optional path to a screenshot (e.g. 'assets/images/projects/x.webp').
- *             When empty, a generated cover is shown instead.
- * githubUrl / demoUrl: leave as '#' to hide the corresponding button.
+ * @typedef {object} System
+ * @property {string} id          Used in the page as #system-<id>.
+ * @property {string} title
+ * @property {string[]} categories  Ids from `categories`.
+ * @property {string} summary
+ * @property {string} role        What Md. Rabbi did on it.
+ * @property {string} overview
+ * @property {string} problem
+ * @property {string} solution
+ * @property {string[]} features
+ * @property {string[]} tags
  */
-window.Portfolio = window.Portfolio || {};
-window.Portfolio.data = window.Portfolio.data || {};
 
-window.Portfolio.data.projectCategories = [
-  { id: 'banking',     label: 'Banking',     tint: 'green'  },
-  { id: 'enterprise',  label: 'Enterprise',  tint: 'violet' },
-  { id: 'dashboard',   label: 'Dashboard',   tint: 'blue'   },
-  { id: 'reporting',   label: 'Reporting',   tint: 'cyan'   },
-  { id: 'automation',  label: 'Automation',  tint: 'amber'  },
-  { id: 'elearning',   label: 'E-Learning',  tint: 'blue'   },
+export const categories = [
+  { id: 'banking', label: 'Banking' },
+  { id: 'enterprise', label: 'Enterprise' },
+  { id: 'dashboard', label: 'Dashboard' },
+  { id: 'reporting', label: 'Reporting' },
+  { id: 'automation', label: 'Automation' },
+  { id: 'elearning', label: 'E-Learning' },
 ];
 
-window.Portfolio.data.projects = [
-  // Live products: maintained and extended with new modules.
+/** @type {System[]} */
+export const systems = [
   {
     id: 'fx-return',
     title: 'FX Return Reporting Solution',
     categories: ['banking', 'reporting'],
-    icon: 'fa-solid fa-money-bill-transfer',
-    image: '',
-    description: 'Regulatory reporting platform that automates foreign exchange returns for banks in Bangladesh Bank\'s FI Master report format and RIT, covering schedules, statements, and text and XML soft copies.',
-    tags: ['Banking', 'Regulatory Reporting', 'FX Returns', 'XML', 'RIT'],
-    overview: 'A platform for efficient, compliant, and transparent management of FX data, built to meet banks\' regulatory reporting requirements. My role: supporting the existing product and building new modules.',
+    summary: 'Regulatory reporting platform that automates foreign exchange returns for banks in Bangladesh Bank\'s FI Master report format and RIT, covering schedules, statements, and text and XML soft copies.',
+    role: 'Supporting the existing product and building new modules.',
+    overview: 'A platform for efficient, compliant, and transparent management of FX data, built to meet banks\' regulatory reporting requirements.',
     problem: 'Banks must submit a large set of FX schedules, statements, and soft-copy files to Bangladesh Bank in strictly defined formats. Preparing them by hand is slow and error-prone.',
     solution: 'The system automates report generation in line with Bangladesh Bank\'s FI Master report format and RIT, producing all schedules, statements, soft-copy text files, XML files, and other returns from one place.',
     features: [
@@ -40,20 +43,15 @@ window.Portfolio.data.projects = [
       'Inward and outward remittance statements (IRM/ORM) and daily, weekly, and monthly wage remittance reporting',
       'Additional returns such as Monthly FDI, NGO Return, FCY Cash Flow, RFCD/NFCD account transactions, and NITA reports',
     ],
-    techStack: [],
-    challenges: '',
-    githubUrl: '#',
-    demoUrl: '#',
+    tags: ['Banking', 'Regulatory Reporting', 'FX Returns', 'XML', 'RIT'],
   },
   {
     id: 'credit-return',
     title: 'Credit Return Automation',
     categories: ['banking', 'reporting'],
-    icon: 'fa-solid fa-file-invoice-dollar',
-    image: '',
-    description: 'Automates generation of credit returns in Bangladesh Bank\'s FI Master report format and RIT, reducing manual effort, improving accuracy, and strengthening monitoring.',
-    tags: ['Banking', 'Regulatory Reporting', 'Credit Returns', 'RIT'],
-    overview: 'Credit return software that generates regulatory credit reports for banks in the formats required by Bangladesh Bank. My role: supporting the existing product and building new modules.',
+    summary: 'Automates generation of credit returns in Bangladesh Bank\'s FI Master report format and RIT, reducing manual effort, improving accuracy, and strengthening monitoring.',
+    role: 'Supporting the existing product and building new modules.',
+    overview: 'Credit return software that generates regulatory credit reports for banks in the formats required by Bangladesh Bank.',
     problem: 'Credit returns span many statements with different periods and breakdowns. Compiling them manually takes significant effort and risks inaccurate submissions.',
     solution: 'The system automates report generation as per the FI Master report format and RIT, minimising manual work while ensuring accuracy and better monitoring.',
     features: [
@@ -66,20 +64,15 @@ window.Portfolio.data.projects = [
       'Private sector, offsite sector-wise, and spread data returns',
       'DBI Integrated Supervision System statements and Bank of England CE returns',
     ],
-    techStack: [],
-    challenges: '',
-    githubUrl: '#',
-    demoUrl: '#',
+    tags: ['Banking', 'Regulatory Reporting', 'Credit Returns', 'RIT'],
   },
   {
     id: 'csms',
     title: 'CSMS: Collateral Security Management System',
     categories: ['banking', 'enterprise'],
-    icon: 'fa-solid fa-shield-halved',
-    image: '',
-    description: 'Web-based system for entering and managing collateral and security information, and generating the reports banks submit under Bangladesh Bank\'s Collateral Information System.',
-    tags: ['Banking', 'Collateral Management', 'CBS Integration', 'Validation'],
-    overview: 'An application that simplifies the entry and management of collateral data so banks can generate and submit reports that meet Bangladesh Bank requirements. My role: supporting the existing product and building new modules.',
+    summary: 'Web-based system for entering and managing collateral and security information, and generating the reports banks submit under Bangladesh Bank\'s Collateral Information System.',
+    role: 'Supporting the existing product and building new modules.',
+    overview: 'An application that simplifies the entry and management of collateral data so banks can generate and submit reports that meet Bangladesh Bank requirements.',
     problem: 'Bangladesh Bank introduced a Collateral Information System to automate collateral and security information and standardise definitions across banks. Banks needed a way to capture this data consistently and report it.',
     solution: 'CSMS provides structured data entry forms, regulator-defined validations, reference data imports, and Core Banking System integration, so collateral data is captured once and reported accurately.',
     features: [
@@ -90,20 +83,15 @@ window.Portfolio.data.projects = [
       'Integration with the Core Banking System (CBS) to retrieve borrower and related data',
       'User management with configurable user privileges',
     ],
-    techStack: [],
-    challenges: '',
-    githubUrl: '#',
-    demoUrl: '#',
+    tags: ['Banking', 'Collateral Management', 'CBS Integration', 'Validation'],
   },
   {
     id: 'goaml-middleware',
     title: 'goAML Middleware',
     categories: ['banking', 'automation'],
-    icon: 'fa-solid fa-building-shield',
-    image: '',
-    description: 'Bridge between a core banking system and the Bangladesh Bank goAML web portal, managing the Currency Transaction Report (CTR) process and its XML reporting on a single platform.',
-    tags: ['Banking', 'AML Compliance', 'CTR Reporting', 'XML'],
-    overview: 'A unified platform that lets banks manage the CTR process and the reporting needs imposed by the regulatory authority. My role: supporting the existing product and building new modules.',
+    summary: 'Bridge between a core banking system and the Bangladesh Bank goAML web portal, managing the Currency Transaction Report (CTR) process and its XML reporting on a single platform.',
+    role: 'Supporting the existing product and building new modules.',
+    overview: 'A unified platform that lets banks manage the CTR process and the reporting needs imposed by the regulatory authority.',
     problem: 'Monitoring transactions and reporting CTRs is difficult for banks with legacy systems and labour-intensive processes. Slow or inaccurate reporting exposes them to fines and reputational damage.',
     solution: 'The middleware takes transaction data from the core banking system, maps it to the regulator\'s reference data, applies the CTR definition, and generates schema-compliant XML reports with error logging.',
     features: [
@@ -116,20 +104,15 @@ window.Portfolio.data.projects = [
       'Automatic archive of generated XML files for reuse',
       'User management with configurable user privileges',
     ],
-    techStack: [],
-    challenges: '',
-    githubUrl: '#',
-    demoUrl: '#',
+    tags: ['Banking', 'AML Compliance', 'CTR Reporting', 'XML'],
   },
   {
     id: 'a1queue',
     title: 'A1Queue: Queue Management System',
     categories: ['enterprise', 'dashboard'],
-    icon: 'fa-solid fa-users-line',
-    image: '',
-    description: 'Queue management system that streamlines customer flow and reduces wait times with automated ticketing, real-time queue tracking, and reporting and analytics.',
-    tags: ['Queue Management', 'Kiosk', 'Real-Time Monitoring', 'RBAC', 'Analytics'],
-    overview: 'A queue management system designed to streamline customer flow, improve service efficiency, and enhance customer experience. My role: supporting the existing product and building new modules.',
+    summary: 'Queue management system that streamlines customer flow and reduces wait times with automated ticketing, real-time queue tracking, and reporting and analytics.',
+    role: 'Supporting the existing product and building new modules.',
+    overview: 'A queue management system designed to streamline customer flow, improve service efficiency, and enhance customer experience.',
     problem: 'Service branches need to manage walk-in customers fairly and efficiently. Without a queueing system, wait times grow and managers have no data on service performance.',
     solution: 'A1Queue issues tokens through kiosks, tracks queues in real time, lets staff prioritise and serve customers from a panel, and reports on performance across branches.',
     features: [
@@ -142,20 +125,15 @@ window.Portfolio.data.projects = [
       'Multi-branch support with cloud-based and on-premise options',
       'Role-based access control',
     ],
-    techStack: [],
-    challenges: '',
-    githubUrl: '#',
-    demoUrl: '#',
+    tags: ['Queue Management', 'Kiosk', 'Real-Time Monitoring', 'RBAC', 'Analytics'],
   },
   {
     id: 'write-off-tool',
     title: 'Write-off Management Tool',
     categories: ['banking', 'reporting'],
-    icon: 'fa-solid fa-file-circle-xmark',
-    image: '',
-    description: 'Application that helps financial institutions manage and process non-performing loan write-offs, from Excel data upload through repayment and recovery tracking to MIS reports.',
-    tags: ['Banking', 'Loan Write-off', 'Excel Import', 'MIS Reports'],
-    overview: 'A software application that assists financial institutions in managing and processing non-performing loan write-offs effectively. My role: supporting the existing product and building new modules.',
+    summary: 'Application that helps financial institutions manage and process non-performing loan write-offs, from Excel data upload through repayment and recovery tracking to MIS reports.',
+    role: 'Supporting the existing product and building new modules.',
+    overview: 'A software application that assists financial institutions in managing and processing non-performing loan write-offs effectively.',
     problem: 'Tracking write-off loans, the repayments made before write-off, and the recoveries made afterwards requires accurate, reconciled data that is hard to maintain by hand.',
     solution: 'The tool loads loan data from Excel, records repayment and recovery data, and automatically produces validated, reconciled data and MIS reports in preformatted layouts.',
     features: [
@@ -168,20 +146,15 @@ window.Portfolio.data.projects = [
       'Active loan reports',
       'MIS reports for loans closed before write-off, write-off loans, loans closed after write-off, and upcoming write-offs',
     ],
-    techStack: [],
-    challenges: '',
-    githubUrl: '#',
-    demoUrl: '#',
+    tags: ['Banking', 'Loan Write-off', 'Excel Import', 'MIS Reports'],
   },
   {
     id: 'psed',
     title: 'PSED: Private Sector External Debt Reporting',
     categories: ['banking', 'reporting'],
-    icon: 'fa-solid fa-hand-holding-dollar',
-    image: '',
-    description: 'Reporting module for Private Sector External Debt (PSED) data. Developed the data feeding and report generation used for internal reporting and submission to Bangladesh Bank.',
-    tags: ['Banking', 'Regulatory Reporting', 'PSED', 'Data Feeding'],
-    overview: 'A module that captures Private Sector External Debt data and turns it into reports for the bank\'s internal use and for Bangladesh Bank. My role: developing the module, including its data feeding and report generation.',
+    summary: 'Reporting module for Private Sector External Debt (PSED) data. Developed the data feeding and report generation used for internal reporting and submission to Bangladesh Bank.',
+    role: 'Developing the module, including its data feeding and report generation.',
+    overview: 'A module that captures Private Sector External Debt data and turns it into reports for the bank\'s internal use and for Bangladesh Bank.',
     problem: 'Banks must report private sector external debt to Bangladesh Bank and also need the same data for internal reporting. Preparing both by hand means duplicated effort and inconsistent figures.',
     solution: 'The module takes PSED data in through a data feeding process and generates the internal reports and the Bangladesh Bank reports from that single source.',
     features: [
@@ -189,20 +162,15 @@ window.Portfolio.data.projects = [
       'Report generation for internal use',
       'Report generation for submission to Bangladesh Bank',
     ],
-    techStack: [],
-    challenges: '',
-    githubUrl: '#',
-    demoUrl: '#',
+    tags: ['Banking', 'Regulatory Reporting', 'PSED', 'Data Feeding'],
   },
   {
     id: 'fdi',
     title: 'FDI: Foreign Direct Investment Reporting',
     categories: ['banking', 'reporting'],
-    icon: 'fa-solid fa-earth-asia',
-    image: '',
-    description: 'Reporting module for Foreign Direct Investment (FDI) data. Developed the data feeding and report generation used for internal reporting and submission to Bangladesh Bank.',
-    tags: ['Banking', 'Regulatory Reporting', 'FDI', 'Data Feeding'],
-    overview: 'A module that captures Foreign Direct Investment data and turns it into reports for the bank\'s internal use and for Bangladesh Bank. My role: developing the module, including its data feeding and report generation.',
+    summary: 'Reporting module for Foreign Direct Investment (FDI) data. Developed the data feeding and report generation used for internal reporting and submission to Bangladesh Bank.',
+    role: 'Developing the module, including its data feeding and report generation.',
+    overview: 'A module that captures Foreign Direct Investment data and turns it into reports for the bank\'s internal use and for Bangladesh Bank.',
     problem: 'Banks must report foreign direct investment to Bangladesh Bank and also need the same data for internal reporting. Preparing both by hand means duplicated effort and inconsistent figures.',
     solution: 'The module takes FDI data in through a data feeding process and generates the internal reports and the Bangladesh Bank reports from that single source.',
     features: [
@@ -210,20 +178,15 @@ window.Portfolio.data.projects = [
       'Report generation for internal use',
       'Report generation for submission to Bangladesh Bank',
     ],
-    techStack: [],
-    challenges: '',
-    githubUrl: '#',
-    demoUrl: '#',
+    tags: ['Banking', 'Regulatory Reporting', 'FDI', 'Data Feeding'],
   },
   {
     id: 'e-banking-reporting',
     title: 'E-Banking Reporting System',
     categories: ['banking', 'reporting'],
-    icon: 'fa-solid fa-laptop',
-    image: '',
-    description: 'Reporting system for electronic banking data, covering data retrieval, validation, report generation and Excel export.',
-    tags: ['Banking', 'E-Banking', 'SQL Server', 'Excel Export'],
-    overview: 'A reporting system for electronic banking and financial data. My role: implementing reporting features and developing and optimizing the SQL Server queries behind them.',
+    summary: 'Reporting system for electronic banking data, covering data retrieval, validation, report generation and Excel export.',
+    role: 'Implementing reporting features and developing and optimizing the SQL Server queries behind them.',
+    overview: 'A reporting system for electronic banking and financial data.',
     problem: 'Banks need accurate, validated reports from their electronic banking data.',
     solution: 'The system retrieves and processes banking data with SQL Server queries, validates it, and generates reports that can be exported to Excel.',
     features: [
@@ -232,20 +195,15 @@ window.Portfolio.data.projects = [
       'Report generation, data validation and Excel export',
       'Investigation of reporting discrepancies and application issues',
     ],
-    techStack: [],
-    challenges: '',
-    githubUrl: '#',
-    demoUrl: '#',
+    tags: ['Banking', 'E-Banking', 'SQL Server', 'Excel Export'],
   },
   {
     id: 'cmsme-reporting',
     title: 'CMSME Reporting System',
     categories: ['banking', 'reporting'],
-    icon: 'fa-solid fa-store',
-    image: '',
-    description: 'Reporting system for Cottage, Micro, Small and Medium Enterprise (CMSME) finance, covering data processing, validation and report generation.',
-    tags: ['Banking', 'CMSME', 'Data Validation', 'Reporting'],
-    overview: 'A system for processing and reporting CMSME financial data. My role: implementing requirements and developing the queries that retrieve, validate and process the data.',
+    summary: 'Reporting system for Cottage, Micro, Small and Medium Enterprise (CMSME) finance, covering data processing, validation and report generation.',
+    role: 'Implementing requirements and developing the queries that retrieve, validate and process the data.',
+    overview: 'A system for processing and reporting CMSME financial data.',
     problem: 'Banks need to retrieve, validate and report CMSME financing data accurately.',
     solution: 'The system processes CMSME financial data through dedicated queries, validates it and generates the required reports.',
     features: [
@@ -254,20 +212,15 @@ window.Portfolio.data.projects = [
       'Report generation and data validation',
       'Troubleshooting and enhancements',
     ],
-    techStack: [],
-    challenges: '',
-    githubUrl: '#',
-    demoUrl: '#',
+    tags: ['Banking', 'CMSME', 'Data Validation', 'Reporting'],
   },
   {
     id: 'akhters-mrcpch',
     title: 'Akhter\'s MRCPCH: Online Course Platform',
     categories: ['elearning'],
-    icon: 'fa-solid fa-graduation-cap',
-    image: '',
-    description: 'E-learning website offering MRCPCH exam preparation courses for doctors, with a course catalogue, bundle courses, recorded video courses, and one-to-one consultation.',
-    tags: ['E-Learning', 'Course Catalogue', 'Video Courses', 'Consultation Booking'],
-    overview: 'An online learning platform where doctors preparing for the MRCPCH exams browse and take expert-led courses. My role: supporting the existing site and building new modules.',
+    summary: 'E-learning website offering MRCPCH exam preparation courses for doctors, with a course catalogue, bundle courses, recorded video courses, and one-to-one consultation.',
+    role: 'Supporting the existing site and building new modules.',
+    overview: 'An online learning platform where doctors preparing for the MRCPCH exams browse and take expert-led courses.',
     problem: 'Candidates preparing for MRCPCH exams need structured, accessible preparation material and direct access to an experienced instructor, wherever they are.',
     solution: 'The platform presents courses by exam category, sells them individually or as bundles, and lets students book consultations with the instructor.',
     features: [
@@ -278,9 +231,6 @@ window.Portfolio.data.projects = [
       'One-to-one consultation with the instructor',
       'Student testimonials, FAQ, blog, and support pages',
     ],
-    techStack: [],
-    challenges: '',
-    githubUrl: '#',
-    demoUrl: '#',
+    tags: ['E-Learning', 'Course Catalogue', 'Video Courses', 'Consultation Booking'],
   },
 ];
